@@ -32,14 +32,29 @@ struct PlayerRootView: View {
 }
 
 struct ArtworkView: View {
-    let url: URL?
+    let artwork: Artwork?
+    @Environment(\.displayScale) private var displayScale
+    @State private var image: UIImage?
+    @State private var failed = false
     var body: some View {
         GeometryReader { geometry in
-            AsyncImage(url: url) { image in
-                image.resizable().scaledToFit()
-            } placeholder: {
-                ZStack { TwitTheme.line; Image(systemName: "play.rectangle").font(.largeTitle).foregroundStyle(TwitTheme.muted) }
+            let side = max(geometry.size.width, geometry.size.height) * displayScale
+            let maxPixel = side > 0 ? ArtworkCache.bucket(Int(side.rounded(.up))) : 0
+            ZStack {
+                TwitTheme.line
+                if let image {
+                    Image(uiImage: image).resizable().scaledToFit()
+                } else {
+                    Image(systemName: failed ? "wifi.exclamationmark" : "play.rectangle")
+                        .font(.largeTitle).foregroundStyle(TwitTheme.muted)
+                }
             }.frame(width: geometry.size.width, height: geometry.size.height)
+                .task(id: maxPixel) {
+                    guard maxPixel > 0, let url = artwork?.url(fillingWidth: CGFloat(maxPixel)) else { return }
+                    failed = false
+                    do { image = try await ArtworkCache.shared.load(url, maxPixel: maxPixel) }
+                    catch { failed = true }
+                }
         }
     }
 }
@@ -58,13 +73,16 @@ struct FailureView: View {
 
 struct ShowsView: View {
     @Environment(\.appLayout) private var layout
+    @Environment(\.scenePhase) private var scenePhase
     @State private var shows: [Show] = []
     @State private var error: String?
     @State private var loading = true
+    @State private var loadedAt: Date?
     @State private var archive = false
     private var filtered: [Show] {
         shows.filter { ($0.active == true) != archive }
     }
+    private var isStale: Bool { loadedAt.map { Date().timeIntervalSince($0) > TwitAPI.cacheLifetime } ?? true }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 35) {
@@ -79,7 +97,7 @@ struct ShowsView: View {
                 LazyVGrid(columns: layout.showColumns, spacing: layout.gap) {
                     ForEach(filtered) { show in
                         NavigationLink(value: show) {
-                            ArtworkView(url: show.coverArt?.url)
+                            ArtworkView(artwork: show.coverArt)
                                 .aspectRatio(1, contentMode: .fit)
                                 .background(TwitTheme.surface)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -93,26 +111,34 @@ struct ShowsView: View {
         }
         .networkPage()
         .navigationDestination(for: Show.self) { show in AdaptiveContainer { EpisodesView(title: show.label, showID: show.id) } }
-        .task { if shows.isEmpty { await load() } }
+        .task { if isStale { await load() } }
+        .refreshable { await load() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active && isStale { Task { await load() } }
+        }
     }
     private func load() async {
         loading = true; error = nil
         defer { loading = false }
-        do { shows = try await TwitAPI.shared.shows() }
-        catch { self.error = "We couldn’t load the shows. Check your connection and try again." }
+        do { shows = try await TwitAPI.shared.shows(); loadedAt = Date() }
+        catch { self.error = "We couldn’t load the shows. \(error.loadFailureHint)" }
     }
 }
 
 struct EpisodesView: View {
     @Environment(\.appLayout) private var layout
+    @Environment(\.scenePhase) private var scenePhase
     let title: String
     var showID: String? = nil
     @State private var episodes: [Episode] = []
     @State private var page = 1
     @State private var hasMore = true
     @State private var loading = false
-    @State private var loaded = false
+    @State private var loadedAt: Date?
     @State private var error: String?
+    private var isStale: Bool { loadedAt.map { Date().timeIntervalSince($0) > TwitAPI.cacheLifetime } ?? true }
+    /// A list still on its first page refreshes in place; deeper paging is left where the viewer is.
+    private var refreshesOnReturn: Bool { page <= 2 }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 35) {
@@ -122,7 +148,7 @@ struct EpisodesView: View {
                     ForEach(episodes) { episode in
                         NavigationLink(value: episode) {
                             VStack(alignment: .leading, spacing: 0) {
-                                ArtworkView(url: episode.heroImage?.url).aspectRatio(16 / 9, contentMode: .fit)
+                                ArtworkView(artwork: episode.heroImage).aspectRatio(16 / 9, contentMode: .fit)
                                 VStack(alignment: .leading, spacing: 12) {
                                     Text("EPISODE \(episode.episodeNumber ?? "—")")
                                         .font(.adaptive(15, .caption).bold()).tracking(1.7).foregroundStyle(TwitTheme.muted)
@@ -146,19 +172,25 @@ struct EpisodesView: View {
         }
         .networkPage()
         .navigationDestination(for: Episode.self) { episode in AdaptiveContainer { EpisodeDetail(episode: episode) } }
-        .task { if !loaded { await load() } }
+        .task { if refreshesOnReturn && isStale { await load(replacing: true) } }
+        .refreshable { await load(replacing: true) }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active && refreshesOnReturn && isStale { Task { await load(replacing: true) } }
+        }
     }
-    private func load() async {
+    private func load(replacing: Bool = false) async {
         guard !loading else { return }
         loading = true; error = nil
         defer { loading = false }
         do {
-            let response = try await TwitAPI.shared.episodes(showID: showID, page: page)
+            let response = try await TwitAPI.shared.episodes(showID: showID, page: replacing ? 1 : page)
+            let fresh = response.episodes
             let existing = Set(episodes.map(\.id))
-            episodes += response.episodes.filter { !existing.contains($0.id) }
-            hasMore = !response.episodes.isEmpty && page * 25 < response.count
-            page += 1; loaded = true
-        } catch { self.error = "We couldn’t load the episodes. Check your connection and try again." }
+            episodes = replacing ? fresh : episodes + fresh.filter { !existing.contains($0.id) }
+            page = replacing ? 2 : page + 1
+            hasMore = !fresh.isEmpty && (page - 1) * TwitAPI.episodePageSize < response.count
+            loadedAt = Date()
+        } catch { self.error = "We couldn’t load the episodes. \(error.loadFailureHint)" }
     }
 }
 
@@ -169,7 +201,7 @@ struct EpisodeDetail: View {
     var body: some View {
         ScrollView {
         layout.splitLayout {
-            ArtworkView(url: episode.heroImage?.url).aspectRatio(16 / 9, contentMode: .fit).frame(width: layout.videoWidth)
+            ArtworkView(artwork: episode.heroImage).aspectRatio(16 / 9, contentMode: .fit).frame(width: layout.videoWidth)
                 .background(TwitTheme.navy).clipShape(RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 25) {
                 Text("EPISODE \(episode.episodeNumber ?? "")  /  \(episode.dateLabel)").font(.adaptive(18, .caption).bold()).tracking(2).foregroundStyle(TwitTheme.muted)

@@ -8,31 +8,41 @@
 
 /* Begin PBXBuildFile section */
 		07F52BFAA792B0AC91C9F4DB /* AdaptiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FEBA41BD5A3BB85FA80212 /* AdaptiveLayout.swift */; };
+		0941D7E939E2B1E05E619470 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F8669A518EC6E5B50CCE88F3 /* PrivacyInfo.xcprivacy */; };
 		13813EE9569F73D91D812334 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 723A28F0A3021223231276C5 /* Models.swift */; };
 		2199AEC42BCD5559899E9547 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D381E3EDB3250BE7F4FA3193 /* SettingsView.swift */; };
 		25F9748684C0A7C29D4888FF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61EA5D5031CF96D38389424 /* Theme.swift */; };
 		5CF84A0F5B4348BCB6F79093 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D381E3EDB3250BE7F4FA3193 /* SettingsView.swift */; };
 		5D71C19246CC33F0747861F3 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = E701B6EDF7863F0C30C7ACD8 /* API.swift */; };
+		743DB8E430B4FEA2B4587042 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9B537691CD5C1F32AC93485C /* Assets.xcassets */; };
 		7808E0E58382E7D1040E7B99 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 723A28F0A3021223231276C5 /* Models.swift */; };
+		7976491F9169A9C3FF169A9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DEAC5C2FE5194D3A18CF0071 /* Assets.xcassets */; };
+		910DCFF8EC464DB8AE1119C7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F8669A518EC6E5B50CCE88F3 /* PrivacyInfo.xcprivacy */; };
 		95D31838C1023A0A4D69ED0C /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE5CDDBC3DEC67A1A0A3F36 /* Playback.swift */; };
+		AC537607F1E8419FC346D235 /* ArtworkCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577CCAA2710289F58F22D33B /* ArtworkCache.swift */; };
 		C6AEC835D2D1D0B6096B25D1 /* TwitPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A06A6E4CD0E6B09675CC2F /* TwitPlayerApp.swift */; };
 		C7F1507D9C9FE88147C71037 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61EA5D5031CF96D38389424 /* Theme.swift */; };
 		D1415A5BBF894D4F10255B3C /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE5CDDBC3DEC67A1A0A3F36 /* Playback.swift */; };
 		DE20AD91D3FADA9F93165178 /* AdaptiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FEBA41BD5A3BB85FA80212 /* AdaptiveLayout.swift */; };
 		DF1ACBBF3BE5C7B7245A217B /* TwitPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A06A6E4CD0E6B09675CC2F /* TwitPlayerApp.swift */; };
+		ED32F5D4C51D70B8F9B69DB7 /* ArtworkCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577CCAA2710289F58F22D33B /* ArtworkCache.swift */; };
 		FABC788F9D02B6C5038C4089 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = E701B6EDF7863F0C30C7ACD8 /* API.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2FE5CDDBC3DEC67A1A0A3F36 /* Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playback.swift; sourceTree = "<group>"; };
 		33B7433A73DE8CACCEB97755 /* TwitPlayerMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TwitPlayerMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		577CCAA2710289F58F22D33B /* ArtworkCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkCache.swift; sourceTree = "<group>"; };
 		58A06A6E4CD0E6B09675CC2F /* TwitPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwitPlayerApp.swift; sourceTree = "<group>"; };
 		723A28F0A3021223231276C5 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		9B537691CD5C1F32AC93485C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D381E3EDB3250BE7F4FA3193 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		DEAC5C2FE5194D3A18CF0071 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E701B6EDF7863F0C30C7ACD8 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 		F61EA5D5031CF96D38389424 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		F72919761E7B93B3B276BA23 /* TwitPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TwitPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7FEBA41BD5A3BB85FA80212 /* AdaptiveLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveLayout.swift; sourceTree = "<group>"; };
+		F8669A518EC6E5B50CCE88F3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -41,8 +51,10 @@
 			children = (
 				F7FEBA41BD5A3BB85FA80212 /* AdaptiveLayout.swift */,
 				E701B6EDF7863F0C30C7ACD8 /* API.swift */,
+				577CCAA2710289F58F22D33B /* ArtworkCache.swift */,
 				723A28F0A3021223231276C5 /* Models.swift */,
 				2FE5CDDBC3DEC67A1A0A3F36 /* Playback.swift */,
+				F8669A518EC6E5B50CCE88F3 /* PrivacyInfo.xcprivacy */,
 				D381E3EDB3250BE7F4FA3193 /* SettingsView.swift */,
 				F61EA5D5031CF96D38389424 /* Theme.swift */,
 				58A06A6E4CD0E6B09675CC2F /* TwitPlayerApp.swift */,
@@ -53,9 +65,29 @@
 		411136ECE0F4CF910CF3BA6E = {
 			isa = PBXGroup;
 			children = (
+				8891E176BECA580CF6C08C9F /* iOS */,
+				9EBF7BA0C21DE1D1B19AC31B /* tvOS */,
 				091351C7972A9B3ACE2A0ED2 /* TwitPlayer */,
 				E3CFC22646109B3E02C6E429 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		8891E176BECA580CF6C08C9F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				DEAC5C2FE5194D3A18CF0071 /* Assets.xcassets */,
+			);
+			name = iOS;
+			path = Resources/iOS;
+			sourceTree = "<group>";
+		};
+		9EBF7BA0C21DE1D1B19AC31B /* tvOS */ = {
+			isa = PBXGroup;
+			children = (
+				9B537691CD5C1F32AC93485C /* Assets.xcassets */,
+			);
+			name = tvOS;
+			path = Resources/tvOS;
 			sourceTree = "<group>";
 		};
 		E3CFC22646109B3E02C6E429 /* Products */ = {
@@ -75,6 +107,7 @@
 			buildConfigurationList = 8B9B2D72D6170F8C081E65F7 /* Build configuration list for PBXNativeTarget "TwitPlayer" */;
 			buildPhases = (
 				A5489CF52AD004EE9654D6B0 /* Sources */,
+				E453DF70CAD7D494E0BF0EA4 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -92,6 +125,7 @@
 			buildConfigurationList = 61B6EF49B8422E30AF7FEAD2 /* Build configuration list for PBXNativeTarget "TwitPlayerMobile" */;
 			buildPhases = (
 				26A2F87F5664A7316164BD12 /* Sources */,
+				EE6B8A0E9DB4D4D2773DCDFD /* Resources */,
 			);
 			buildRules = (
 			);
@@ -141,6 +175,27 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		E453DF70CAD7D494E0BF0EA4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				743DB8E430B4FEA2B4587042 /* Assets.xcassets in Resources */,
+				0941D7E939E2B1E05E619470 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE6B8A0E9DB4D4D2773DCDFD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7976491F9169A9C3FF169A9C /* Assets.xcassets in Resources */,
+				910DCFF8EC464DB8AE1119C7 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		26A2F87F5664A7316164BD12 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -148,6 +203,7 @@
 			files = (
 				5D71C19246CC33F0747861F3 /* API.swift in Sources */,
 				DE20AD91D3FADA9F93165178 /* AdaptiveLayout.swift in Sources */,
+				ED32F5D4C51D70B8F9B69DB7 /* ArtworkCache.swift in Sources */,
 				13813EE9569F73D91D812334 /* Models.swift in Sources */,
 				95D31838C1023A0A4D69ED0C /* Playback.swift in Sources */,
 				5CF84A0F5B4348BCB6F79093 /* SettingsView.swift in Sources */,
@@ -162,6 +218,7 @@
 			files = (
 				FABC788F9D02B6C5038C4089 /* API.swift in Sources */,
 				07F52BFAA792B0AC91C9F4DB /* AdaptiveLayout.swift in Sources */,
+				AC537607F1E8419FC346D235 /* ArtworkCache.swift in Sources */,
 				7808E0E58382E7D1040E7B99 /* Models.swift in Sources */,
 				D1415A5BBF894D4F10255B3C /* Playback.swift in Sources */,
 				2199AEC42BCD5559899E9547 /* SettingsView.swift in Sources */,
@@ -179,7 +236,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "TWiT Player";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -187,7 +244,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayer;
 				SDKROOT = appletvos;
 				TARGETED_DEVICE_FAMILY = 3;
@@ -212,7 +269,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayerMobile;
+				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayer;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -225,7 +282,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "TWiT Player";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -233,7 +290,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayer;
 				SDKROOT = appletvos;
 				TARGETED_DEVICE_FAMILY = 3;
@@ -377,7 +434,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayerMobile;
+				PRODUCT_BUNDLE_IDENTIFIER = com.danmerchant.TwitPlayer;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";

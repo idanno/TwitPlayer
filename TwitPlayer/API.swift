@@ -2,11 +2,15 @@ import Foundation
 
 actor TwitAPI {
     static let shared = TwitAPI()
-    private var cache: [URL: (Date, Data)] = [:]
+    /// The API stamps every resource with `ttl: 600`.
+    static let cacheLifetime: TimeInterval = 600
+    static let episodePageSize = 25
+    private let cacheLimit = 20
+    private var cache: [URL: (Date, Any)] = [:]
+    private let decoder = JSONDecoder()
     private let session: URLSession = {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 25
-        config.urlCache = URLCache(memoryCapacity: 16_000_000, diskCapacity: 64_000_000)
         return URLSession(configuration: config)
     }()
 
@@ -14,15 +18,15 @@ actor TwitAPI {
         var parts = URLComponents(string: "https://api.twit.tv/api/v1.0/\(path)")!
         parts.queryItems = query
         let url = parts.url!
-        if let (date, data) = cache[url], Date().timeIntervalSince(date) < 600 {
-            return try JSONDecoder().decode(T.self, from: data)
+        if let (date, value) = cache[url], Date().timeIntervalSince(date) < Self.cacheLifetime, let cached = value as? T {
+            return cached
         }
         let (data, response) = try await session.data(from: url)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
-        let result = try JSONDecoder().decode(T.self, from: data)
-        cache[url] = (Date(), data)
+        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+        guard (200..<300).contains(http.statusCode) else { throw APIError(status: http.statusCode) }
+        let result = try decoder.decode(T.self, from: data)
+        cache[url] = (Date(), result)
+        if cache.count > cacheLimit, let oldest = cache.min(by: { $0.value.0 < $1.value.0 })?.key { cache[oldest] = nil }
         return result
     }
     func shows() async throws -> [Show] {
@@ -30,7 +34,7 @@ actor TwitAPI {
         var page = 1
         while true {
             let response: ShowsResponse = try await get("shows", query: [
-                .init(name: "page", value: String(page)), .init(name: "range", value: "25"),
+                .init(name: "page", value: String(page)), .init(name: "range", value: "100"),
                 .init(name: "sort", value: "label")])
             result += response.shows
             if response.shows.isEmpty || result.count >= response.count { break }
@@ -40,8 +44,25 @@ actor TwitAPI {
     }
     func episodes(showID: String? = nil, page: Int = 1) async throws -> EpisodesResponse {
         var query: [URLQueryItem] = [.init(name: "page", value: String(page)),
-            .init(name: "range", value: "25"), .init(name: "sort", value: "-airingDate")]
+            .init(name: "range", value: String(Self.episodePageSize)), .init(name: "sort", value: "-airingDate")]
         if let showID { query.append(.init(name: "filter[shows]", value: showID)) }
         return try await get("episodes", query: query)
+    }
+}
+
+/// A non-2xx reply from the TWiT API, as distinct from a request that failed to reach it.
+struct APIError: Error {
+    let status: Int
+}
+
+extension Error {
+    /// How to finish a "couldn't load" message, by whether the request ever reached the network.
+    var loadFailureHint: String {
+        if let urlError = self as? URLError,
+           [.notConnectedToInternet, .networkConnectionLost, .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed, .timedOut]
+               .contains(urlError.code) {
+            return "Check your connection and try again."
+        }
+        return "TWiT’s service may be unavailable. Please try again later."
     }
 }
